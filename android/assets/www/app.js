@@ -2,7 +2,7 @@
 'use strict';
 
 // ------------------------------------------------------------------ Android most (sa zamenom za test u pregledaču)
-const A = window.Android || (function mock() {
+const A = window.__DEMO || window.Android || (function mock() {   // __DEMO: demo režim (demo.js)
   let rows = JSON.parse(localStorage.getItem('mockdb') || '[]'), seq = rows.reduce((m, r) => Math.max(m, r.id), 0);
   const persist = () => localStorage.setItem('mockdb', JSON.stringify(rows));
   return {
@@ -29,7 +29,7 @@ const A = window.Android || (function mock() {
 
 const $ = s => document.querySelector(s);
 const MONTHS = ['januar', 'februar', 'mart', 'april', 'maj', 'jun', 'jul', 'avgust', 'septembar', 'oktobar', 'novembar', 'decembar'];
-const PURS_RE = /^https:\/\/suf\.purs\.gov\.rs\/v\/?\?(.*&)?vl=/i;
+const PURS_RE = /^https:\/\/suf\.purs\.gov\.rs(:443)?\/v\/?\?(.*&)?vl=/i;   // neke kase upisuju i port :443
 const settings = Object.assign({ latin: true, lastBackup: 0 }, JSON.parse(localStorage.getItem('settings') || '{}'));
 const saveSettings = () => localStorage.setItem('settings', JSON.stringify(settings));
 
@@ -721,8 +721,8 @@ async function doRefresh(id) {
 // ------------------------------------------------------------------ obrada skeniranog linka
 async function handleScanned(raw) {
   let url = String(raw || '').trim();
-  const mm = url.match(/https:\/\/suf\.purs\.gov\.rs\/v\/?\?\S+/i);
-  if (mm) url = mm[0];
+  const mm = url.match(/https:\/\/suf\.purs\.gov\.rs(:443)?\/v\/?\?\S+/i);
+  if (mm) url = mm[0].replace(/^(https:\/\/suf\.purs\.gov\.rs):443\//i, '$1/');   // isti račun = isti link, sa portom ili bez
   const ips = parseIps(raw);
   if (ips) { A.vibrate(); await handleIps(ips); return true; }
   if (!PURS_RE.test(url)) {
@@ -1115,6 +1115,14 @@ function goTab(name) {
 }
 $('#tab-list').onclick = () => goTab('list');
 $('#btn-settings').onclick = () => goTab('settings');
+// demo režim (demo.js): izmišljeni podaci umesto pravih; uključuje/isključuje se ponovnim učitavanjem
+if (A.demo) { $('#demo-btn').textContent = 'Izađi iz demo režima'; $('#demo-hint').textContent = 'Sada se prikazuju izmišljeni podaci. Izmene napravljene u demo režimu se ne čuvaju.'; }
+$('#demo-btn').onclick = async () => {
+  if (A.demo) { $('#demo-badge') && $('#demo-badge').click(); return; }
+  if (!(await dialog({ title: 'Uključi demo režim?', text: 'Prikazaće se izmišljeni računi. Tvoji pravi podaci se ne menjaju i vraćaju se kad izađeš (dugme DEMO gore desno ili ovde).', ok: 'Uključi' }))) return;
+  try { localStorage.setItem('demo', '1'); } catch (e) { }
+  location.reload();
+};
 $('#x-xlsx').onclick = () => { try { const n = exportXlsx(); toast(`Izvezeno: ${n.racuni} računa, ${n.stavke} stavki`, 2500); } catch (e) { toast('Greška pri izvozu: ' + e.message, 4000); } };
 $('#btn-analysis').onclick = () => goTab('analysis');
 $('#tab-savings').onclick = () => goTab('savings');

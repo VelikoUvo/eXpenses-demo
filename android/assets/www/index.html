@@ -184,6 +184,11 @@
       <p class="hint">Svi računi i sve stavke sa računa u jednom <b>.xlsx</b> fajlu (dva lista, sa filterima). Fajl možeš da sačuvaš ili pošalješ.</p>
       <button class="btn primary" id="x-xlsx">Izvezi u Excel</button>
     </div>
+    <div class="card" id="demo-card">
+      <h2>Demo režim</h2>
+      <p class="hint" id="demo-hint">Kad pokazuješ aplikaciju nekom: umesto tvojih računa prikazuju se izmišljeni. Tvoji podaci ostaju netaknuti, a bekap, widget i podsetnici miruju dok si u demo režimu.</p>
+      <button class="btn" id="demo-btn">Uključi demo režim</button>
+    </div>
     <div class="card">
       <h2>O aplikaciji</h2>
       <p class="muted">Aplikacija čuva samo link iz QR koda i tekst računa (žurnal) sa sajta Poreske uprave — bez slika. Izgled računa i QR kod se iscrtavaju iz sačuvanog teksta. Svi podaci su samo na ovom telefonu.</p>
@@ -216,6 +221,7 @@
 
 <div id="toast" class="toast"></div>
 
+<script src="demo.js"></script>
 <script src="jsQR.js"></script>
 <script src="zxing-reader.js"></script>
 <script src="decoder.js"></script>

@@ -20,8 +20,9 @@ const NAMES = {
 };
 
 const I18n = (() => {
-  const kv = k => { try { return window.Android ? Android.kvGet(k) : localStorage.getItem('kv:' + k); } catch (e) { return ''; } };
-  const kvSet = (k, v) => { try { if (window.Android) Android.kvSet(k, v); else localStorage.setItem('kv:' + k, v); } catch (e) { } };
+  const M = () => window.__DEMO || window.Android;   // demo režim: podešavanja samo u memoriji
+  const kv = k => { try { return M() ? M().kvGet(k) : localStorage.getItem('kv:' + k); } catch (e) { return ''; } };
+  const kvSet = (k, v) => { try { if (M()) M().kvSet(k, v); else localStorage.setItem('kv:' + k, v); } catch (e) { } };
   let lang = null;
   const get = () => {
     if (lang) return lang;

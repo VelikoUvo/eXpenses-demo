@@ -745,3 +745,10 @@ details.adv .sub { border-top: 1px solid var(--line); margin-top: 14px; padding-
 .kpi-plan { font-size: 12px !important; color: var(--muted); }
 .kpi-plan b { color: var(--brand); font-size: 12px !important; display: inline !important; }
 .kpi-plan b.warn { color: #f59f00; } .kpi-plan b.over { color: var(--danger); }
+
+/* demo režim (demo.js): oznaka gore desno, bekap sakriven */
+#demo-badge { position: fixed; top: calc(env(safe-area-inset-top, 0px) + 8px); right: 10px; z-index: 9999; padding: 5px 10px;
+  border-radius: 99px; background: #f2a93b; color: #1a1200; font: 700 12px/1.2 system-ui, sans-serif; letter-spacing: .04em;
+  box-shadow: 0 2px 8px rgba(0,0,0,.25); }
+html.demo .card:has(#b-now), html.demo #set-adv { display: none; }
+html.web #demo-card { display: none; }
